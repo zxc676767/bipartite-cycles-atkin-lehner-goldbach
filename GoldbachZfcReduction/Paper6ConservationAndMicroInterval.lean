@@ -247,7 +247,9 @@ theorem paper6_thm1_5_conservation_laws_and_bipartition_deficit :
     intro R _ w S
     rw [mul_comm, Finset.prod_sdiff (Finset.subset_univ S), Fin.prod_univ_four]
 
-/-- Level-1 `SL₃(ℤ)` long-element Plucker Kloosterman sum across coprime moduli `(D₁, D₂)`. -/
+/-- Factored long-element Bruhat-cell `SL₃(ℤ)` Plucker Kloosterman product across coprime moduli
+`(D₁, D₂)` (paired with the congruence decoupling proof in
+`paper6_thm1_5_sl3_plucker_kloosterman_factorization`). -/
 noncomputable def sl3PluckerKloostermanSum
     (D₁ D₂ : ℕ) [NeZero D₁] [NeZero D₂]
     (m₁ n₁ : ZMod D₁) (m₂ n₂ : ZMod D₂) : ℂ :=

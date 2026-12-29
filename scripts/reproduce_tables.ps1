@@ -1388,9 +1388,9 @@ public class Paper6Repro
     {
         Console.WriteLine("=== [LaTeX Audit] Verifying Paper 6 Pure 7-bit ASCII, Braces & Environments ===");
         string envTex = Environment.GetEnvironmentVariable("PAPER6_TEX_PATH");
-        string texPath = (!string.IsNullOrEmpty(envTex) && File.Exists(envTex))
+        string texPath = (string.IsNullOrEmpty(envTex) == false && File.Exists(envTex))
             ? envTex
-            : @"C:\Users\du\.gemini\antigravity\scratch\paper6_bipartite_cycles_atkin_lehner_goldbach\bipartite_cycles_atkin_lehner_goldbach.tex";
+            : Path.GetFullPath(@"paper\bipartite_cycles_atkin_lehner_goldbach.tex");
         string tex = File.ReadAllText(texPath, Encoding.UTF8);
         int lines = tex.Split('\n').Length;
         int nonAscii = 0, braceDepth = 0;
